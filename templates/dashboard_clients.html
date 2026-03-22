@@ -1,0 +1,83 @@
+{% extends "dashboard_base.html" %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  <div class="flex flex-col gap-1">
+    <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Relaciones</p>
+    <h1 class="text-3xl font-semibold text-white">Clientes</h1>
+  </div>
+  <div class="grid gap-6 lg:grid-cols-[3fr_2fr]">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/60">
+      <div class="mb-4 flex items-center justify-between">
+        <p class="text-sm uppercase tracking-[0.4em] text-slate-400">Directorio</p>
+        <span class="text-xs uppercase tracking-[0.4em] text-cyan-300">{{ clients|length }} registros</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-slate-600">
+          <thead class="text-xs uppercase tracking-[0.4em] text-slate-500">
+            <tr>
+              <th class="pb-3 pr-6">Nombre</th>
+              <th class="pb-3 pr-6">Email</th>
+              <th class="pb-3 pr-6">Teléfono</th>
+              <th class="pb-3">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            {% for cliente in clients %}
+              <tr>
+                <td class="py-3 pr-6 font-semibold text-white">{{ cliente.nombre }}</td>
+                <td class="py-3 pr-6">{{ cliente.email }}</td>
+                <td class="py-3 pr-6">{{ cliente.telefono or '—' }}</td>
+                <td class="py-3">
+                  <div class="flex gap-2">
+                    <a class="rounded-full border border-cyan-500/60 px-3 py-1 text-xs uppercase tracking-[0.3em] text-cyan-200 transition hover:bg-cyan-500/20" href="{{ url_for('dashboard_clients') }}?edit={{ cliente.id }}">Editar</a>
+                    <form method="post" class="inline-flex">
+                      <input type="hidden" name="action" value="delete" />
+                      <input type="hidden" name="client_id" value="{{ cliente.id }}" />
+                      <button class="rounded-full border border-rose-500/70 px-3 py-1 text-xs uppercase tracking-[0.3em] text-rose-300 transition hover:bg-rose-500/20" type="submit">Borrar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-lg shadow-slate-200/60">
+      {% set editing = edit_client %}
+      <h2 class="text-lg font-semibold text-white">{{ 'Editar' if editing else 'Nuevo' }} cliente</h2>
+      <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Centraliza el contacto</p>
+      <form class="mt-4 space-y-4" method="post">
+        <input type="hidden" name="action" value="{{ 'update' if editing else 'create' }}" />
+        {% if editing %}
+          <input type="hidden" name="client_id" value="{{ editing.id }}" />
+        {% endif %}
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Nombre</label>
+          <input name="nombre" required value="{{ editing.nombre if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Email</label>
+          <input name="email" type="email" value="{{ editing.email if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Teléfono</label>
+          <input name="telefono" value="{{ editing.telefono if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Dirección</label>
+          <input name="direccion" value="{{ editing.direccion if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Notas</label>
+          <textarea name="notas" rows="3" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400">{{ editing.notas if editing else '' }}</textarea>
+        </div>
+        <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-3 text-xs font-semibold uppercase tracking-[0.4em] text-slate-950 transition hover:opacity-90">
+          {{ 'Actualizar' if editing else 'Crear' }} cliente
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

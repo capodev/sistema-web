@@ -1,0 +1,91 @@
+{% extends "dashboard_base.html" %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  <div class="flex flex-col gap-1">
+    <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Inventario</p>
+    <h1 class="text-3xl font-semibold text-white">Productos</h1>
+  </div>
+  <div class="grid gap-6 lg:grid-cols-[3fr_2fr]">
+    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/60">
+      <div class="mb-4 flex items-center justify-between">
+        <p class="text-sm uppercase tracking-[0.4em] text-slate-400">Listado</p>
+        <span class="text-xs uppercase tracking-[0.4em] text-cyan-300">{{ products|length }} registros</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-slate-600">
+          <thead class="text-xs uppercase tracking-[0.4em] text-slate-500">
+            <tr>
+              <th class="pb-3 pr-6">Nombre</th>
+              <th class="pb-3 pr-6">Categoría</th>
+              <th class="pb-3 pr-6">Precio</th>
+              <th class="pb-3 pr-6">Stock</th>
+              <th class="pb-3">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            {% for producto in products %}
+              <tr>
+                <td class="py-3 pr-6 font-semibold text-white">{{ producto.nombre }}</td>
+                <td class="py-3 pr-6">{{ producto.categoria }}</td>
+                <td class="py-3 pr-6 text-emerald-300">${{ "%.2f"|format(producto.precio) }}</td>
+                <td class="py-3 pr-6">{{ producto.stock }}</td>
+                <td class="py-3">
+                  <div class="flex gap-2">
+                    <a class="rounded-full border border-cyan-500/60 px-3 py-1 text-xs uppercase tracking-[0.3em] text-cyan-200 transition hover:bg-cyan-500/20" href="{{ url_for('dashboard_products') }}?edit={{ producto.id }}">Editar</a>
+                    <form method="post" class="inline-flex" style="display: inline;">
+                      <input type="hidden" name="action" value="delete" />
+                      <input type="hidden" name="product_id" value="{{ producto.id }}" />
+                      <button class="rounded-full border border-rose-500/70 px-3 py-1 text-xs uppercase tracking-[0.3em] text-rose-300 transition hover:bg-rose-500/20" type="submit">Borrar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 shadow-lg shadow-slate-200/60">
+      {% set editing = edit_product %}
+      <h2 class="text-lg font-semibold text-white">{{ 'Editar' if editing else 'Nuevo' }} producto</h2>
+      <p class="text-xs uppercase tracking-[0.4em] text-slate-400">Guardamos los campos automáticamente</p>
+      <form class="mt-4 space-y-4" method="post">
+        <input type="hidden" name="action" value="{{ 'update' if editing else 'create' }}" />
+        {% if editing %}
+          <input type="hidden" name="product_id" value="{{ editing.id }}" />
+        {% endif %}
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Nombre</label>
+          <input name="nombre" required value="{{ editing.nombre if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" />
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Descripción</label>
+          <textarea name="descripcion" rows="3" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400">{{ editing.descripcion if editing else '' }}</textarea>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Categoría</label>
+          <input name="categoria" value="{{ editing.categoria if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" />
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Precio</label>
+            <input name="precio" value="{{ editing.precio if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" type="number" min="0" step="0.01" />
+          </div>
+          <div>
+            <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Stock</label>
+            <input name="stock" value="{{ editing.stock if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" type="number" min="0" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs uppercase tracking-[0.4em] text-slate-400">Imagen (URL)</label>
+          <input name="imagen_url" value="{{ editing.imagen_url if editing else '' }}" class="w-full rounded-2xl border border-slate-700 bg-slate-950/40 px-4 py-3 text-sm text-white focus:border-cyan-400" />
+        </div>
+        <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-3 text-xs font-semibold uppercase tracking-[0.4em] text-slate-950 transition hover:opacity-90">
+          {{ 'Actualizar' if editing else 'Crear' }} producto
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

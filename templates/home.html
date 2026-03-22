@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="rounded-3xl bg-white p-10 shadow-xl shadow-slate-200/80">
+  <div class="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
+    <div class="space-y-5">
+      <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Tienda Tech</p>
+      <h1 class="text-4xl font-semibold text-slate-900 leading-tight sm:text-5xl">
+        Equipamos oficinas, estudios y áreas gamer con hardware de primera y soporte personalizado.
+      </h1>
+      <p class="text-slate-600">
+        Diseñamos configuraciones completas (PCs, componentes y periféricos) validadas por especialistas y respaldadas
+        por un servicio técnico proactivo para empresas y entusiastas.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a class="inline-flex items-center gap-2 rounded-full bg-cyan-600 px-6 py-3 text-sm font-semibold uppercase tracking-[0.4em] text-white transition hover:bg-cyan-500" href="{{ url_for('page_productos') }}">
+          <i class="fas fa-shopping-bag"></i> Catálogo completo
+        </a>
+        <a class="inline-flex items-center gap-2 rounded-full border border-slate-200 px-6 py-3 text-sm font-semibold uppercase tracking-[0.4em] text-slate-700 transition hover:border-slate-400" href="{{ url_for('page_about') }}">
+          <i class="fas fa-building"></i> Sobre nosotros
+        </a>
+      </div>
+    </div>
+    <div class="grid gap-4 text-sm text-slate-600">
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-5 shadow-sm">
+        <p class="text-3xl font-semibold text-cyan-600">+120</p>
+        <p>Clientes satisfechos en la región</p>
+      </div>
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-5 shadow-sm">
+        <p class="text-3xl font-semibold text-cyan-600">48h</p>
+        <p>Respuesta promedio del soporte técnico</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mt-12 space-y-8">
+  <div class="flex items-center justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Productos destacados</p>
+      <h2 class="text-3xl font-semibold text-slate-900">Soluciones listas para todo tipo de uso</h2>
+    </div>
+    <a class="text-xs uppercase tracking-[0.4em] text-cyan-600" href="{{ url_for('page_productos') }}">Ver catálogo completo</a>
+  </div>
+  <div class="grid gap-6 lg:grid-cols-2">
+    {% for producto in products %}
+      <article class="card p-6">
+        <div class="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-slate-500">
+          <i class="fas fa-microchip text-cyan-600"></i>
+          <span>{{ producto.categoria }}</span>
+        </div>
+        <h3 class="mt-4 text-2xl font-semibold text-slate-900">{{ producto.nombre }}</h3>
+        <p class="mt-3 text-sm text-slate-600">{{ producto.descripcion }}</p>
+        <div class="mt-6 flex items-center justify-between">
+          <span class="text-lg font-semibold text-emerald-600">${{ "%.2f"|format(producto.precio) }}</span>
+          <span class="text-xs uppercase tracking-[0.4em] text-slate-500">
+            Stock {{ producto.stock }}
+          </span>
+        </div>
+      </article>
+    {% else %}
+      <p class="text-sm text-slate-500">Aún no hay productos destacados.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="mt-12 grid gap-6 lg:grid-cols-2">
+  <article class="card p-6">
+    <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Nuestra misión</p>
+    <h3 class="mt-3 text-2xl font-semibold text-slate-900">Asesoría humana con respaldo técnico</h3>
+    <p class="mt-3 text-slate-600">
+      Acompañamos desde la elección hasta el montaje y el mantenimiento continuo, validando configuraciones con
+      pruebas reales, documentación y soporte posventa dedicado.
+    </p>
+  </article>
+  <article class="card p-6">
+    <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Contacto</p>
+    <h3 class="mt-3 text-2xl font-semibold text-slate-900">¿Quieres acelerar tu proyecto?</h3>
+    <p class="mt-3 text-slate-600">
+      Escríbenos o agenda una llamada, respondemos en menos de 24 horas y servimos entregas presenciales o nacionales.
+    </p>
+    <div class="mt-4 space-y-2 text-sm text-slate-600">
+      <div class="flex items-center gap-2">
+        <i class="fas fa-phone text-cyan-600"></i>
+        <span>+593 2 222 3333</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <i class="fas fa-envelope text-cyan-600"></i>
+        <span>soporte@tiendatech.ec</span>
+      </div>
+    </div>
+    <a class="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan-600 px-6 py-3 text-xs font-semibold uppercase tracking-[0.4em] text-cyan-600 transition hover:bg-cyan-50" href="{{ url_for('page_contact') }}">
+      <i class="fas fa-paper-plane"></i> Escríbenos
+    </a>
+  </article>
+</section>
+
+{% endblock %}

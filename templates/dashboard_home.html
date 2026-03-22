@@ -1,0 +1,31 @@
+{% extends "dashboard_base.html" %}
+
+{% block dashboard_content %}
+  <div class="space-y-6">
+  <div class="flex flex-col gap-2">
+    <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Resumen global</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Estadísticas rápidas</h1>
+  </div>
+  <div class="grid gap-6 md:grid-cols-3">
+    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      <p class="text-sm uppercase tracking-[0.4em] text-slate-500">Productos</p>
+      <p class="mt-4 text-4xl font-bold text-slate-900">{{ summary.productos or 0 }}</p>
+      <p class="text-sm text-slate-500">Artículos listados en la tienda</p>
+    </article>
+    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      <p class="text-sm uppercase tracking-[0.4em] text-slate-500">Clientes</p>
+      <p class="mt-4 text-4xl font-bold text-slate-900">{{ summary.clientes or 0 }}</p>
+      <p class="text-sm text-slate-500">Clientes registrados</p>
+    </article>
+    <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+      <p class="text-sm uppercase tracking-[0.4em] text-slate-500">Último usuario</p>
+      {% if summary.ultimo_usuario %}
+        <p class="mt-4 text-xl font-semibold text-slate-900">{{ summary.ultimo_usuario.username }}</p>
+        <p class="text-sm text-slate-500">Registrado el {{ summary.ultimo_usuario.created_at.strftime('%d %b %Y') }}</p>
+      {% else %}
+        <p class="mt-4 text-slate-500">N/A</p>
+      {% endif %}
+    </article>
+  </div>
+</div>
+{% endblock %}
