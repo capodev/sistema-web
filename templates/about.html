@@ -1,56 +1,98 @@
-{% extends "base.html" %}
-
-{% block content %}
-<section class="rounded-3xl bg-white p-8 shadow-xl shadow-slate-200/60">
-  <div class="space-y-4">
-    <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Sobre nosotros</p>
-    <h1 class="text-3xl font-semibold text-slate-900">Construimos infraestructuras que duran</h1>
-    <p class="text-slate-600">
-      Tienda Tech combina experiencia en montaje con pruebas de calidad, documentación detallada y soporte local.
-      Atendemos desde startups hasta estudios creativos y gamers exigentes.
-    </p>
-  </div>
+{% extends "base.html" %} {% block content %}
+<section
+    class="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-rose-50/40 p-8 shadow-xl shadow-slate-200/60 md:p-10"
+>
+    <div class="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-rose-400/10 blur-3xl"></div>
+    <div class="relative grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div class="space-y-4">
+            <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Sobre nosotros</p>
+            <h1 class="text-3xl font-semibold text-slate-900 md:text-4xl">Construimos infraestructuras que duran</h1>
+            <p class="max-w-2xl text-slate-600">
+                Tienda Tech combina experiencia en montaje con pruebas de calidad, documentación detallada y soporte local. Atendemos desde startups
+                hasta estudios creativos y gamers exigentes.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <span
+                    class="rounded-full border border-cyan-200 bg-cyan-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700"
+                    >Soporte local</span
+                >
+                <span
+                    class="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700"
+                    >Pruebas certificadas</span
+                >
+                <span
+                    class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700"
+                    >Cobertura nacional</span
+                >
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-200 bg-white/90 p-4 text-center backdrop-blur">
+                <p class="text-2xl font-bold text-slate-900">10+</p>
+                <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-slate-500">Años de experiencia</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white/90 p-4 text-center backdrop-blur">
+                <p class="text-2xl font-bold text-slate-900">2K+</p>
+                <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-slate-500">Equipos entregados</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white/90 p-4 text-center backdrop-blur">
+                <p class="text-2xl font-bold text-slate-900">24/7</p>
+                <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-slate-500">Mesa de ayuda</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white/90 p-4 text-center backdrop-blur">
+                <p class="text-2xl font-bold text-slate-900">99%</p>
+                <p class="mt-1 text-[11px] uppercase tracking-[0.2em] text-slate-500">Clientes satisfechos</p>
+            </div>
+        </div>
+    </div>
 </section>
 
 <section class="mt-8 grid gap-6 lg:grid-cols-2">
-  <article class="card p-6">
-    <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Nuestra visión</p>
-    <p class="mt-3 text-slate-600">
-      Ser el aliado tecnológico preferido de empresas y creadores, simplificando la adopción de hardware robusto con
-      un servicio humano y orientado a resultados.
-    </p>
-  </article>
-  <article class="card p-6">
-    <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Nuestra misión</p>
-    <p class="mt-3 text-slate-600">
-      Diseñar soluciones personalizadas, documentar cada paso y asegurar que los equipos entregados rinden siempre con
-      soporte disponible 24/7.
-    </p>
-  </article>
+    <article class="card relative overflow-hidden p-6">
+        <div class="pointer-events-none absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-cyan-600 to-slate-400"></div>
+        <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Nuestra visión</p>
+        <p class="mt-3 text-slate-600 leading-relaxed">
+            Ser el aliado tecnológico preferido de empresas y creadores, simplificando la adopción de hardware robusto con un servicio humano y
+            orientado a resultados.
+        </p>
+    </article>
+    <article class="card relative overflow-hidden p-6">
+        <div class="pointer-events-none absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-cyan-600 to-slate-400"></div>
+        <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Nuestra misión</p>
+        <p class="mt-3 text-slate-600 leading-relaxed">
+            Diseñar soluciones personalizadas, documentar cada paso y asegurar que los equipos entregados rinden siempre con soporte disponible 24/7.
+        </p>
+    </article>
 </section>
 
 <section class="mt-8 grid gap-6 lg:grid-cols-3">
-  <div class="card p-6">
-    <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Servicios</p>
-    <ul class="mt-4 space-y-2 text-sm text-slate-600">
-      <li>Asesoría de configuración</li>
-      <li>Montaje y pruebas profesionales</li>
-      <li>Actualizaciones y mantenimiento</li>
-      <li>Inventario corporativo centralizado</li>
-    </ul>
-  </div>
-  <div class="card p-6">
-    <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Calidad</p>
-    <p class="mt-4 text-sm text-slate-600">
-      Cada componente y sistema completo pasa por pruebas de compatibilidad, benchmarking y certificación de software
-      antes de entregar.
-    </p>
-  </div>
-  <div class="card p-6">
-    <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Cobertura</p>
-    <p class="mt-4 text-sm text-slate-600">
-      Operamos desde Quito con envíos a nivel nacional e instalaciones remotas para clientes corporativos.
-    </p>
-  </div>
+    <div class="card p-6">
+        <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Servicios</p>
+        <ul class="mt-4 space-y-2 text-sm text-slate-600">
+            <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-0.5 text-cyan-600"></i><span>Asesoría de configuración</span></li>
+            <li class="flex items-start gap-2">
+                <i class="fas fa-check-circle mt-0.5 text-cyan-600"></i><span>Montaje y pruebas profesionales</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <i class="fas fa-check-circle mt-0.5 text-cyan-600"></i><span>Actualizaciones y mantenimiento</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <i class="fas fa-check-circle mt-0.5 text-cyan-600"></i><span>Inventario corporativo centralizado</span>
+            </li>
+        </ul>
+    </div>
+    <div class="card p-6">
+        <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Calidad</p>
+        <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+            Cada componente y sistema completo pasa por pruebas de compatibilidad, benchmarking y certificación de software antes de entregar.
+        </p>
+    </div>
+    <div class="card p-6">
+        <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Cobertura</p>
+        <p class="mt-4 text-sm text-slate-600 leading-relaxed">
+            Operamos desde Quito con envíos a nivel nacional e instalaciones remotas para clientes corporativos.
+        </p>
+    </div>
 </section>
 {% endblock %}

@@ -169,6 +169,29 @@ def get_client(client_id: int) -> Optional[dict]:
             return cursor.fetchone()
 
 
+def save_contact_message(nombre: str, correo: str, mensaje: str) -> None:
+    with get_db_connection() as connection:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """INSERT INTO contact_messages (nombre, correo, mensaje)
+                VALUES (%s, %s, %s)""",
+                (nombre, correo, mensaje),
+            )
+
+
+@app.before_request
+def protect_private_routes():
+    if app.config.get("SKIP_LOGIN"):
+        return None
+
+    endpoint = request.endpoint or ""
+    private_endpoints = endpoint.startswith("dashboard") or endpoint == "logout"
+    if private_endpoints and not current_user.is_authenticated:
+        return redirect(url_for("login", next=request.url))
+
+    return None
+
+
 @app.route("/")
 def home():
     productos = fetch_products(limit=4)
@@ -186,9 +209,25 @@ def page_about():
     return render_template("about.html")
 
 
-@app.route("/contacto")
+@app.route("/contacto", methods=["GET", "POST"])
 def page_contact():
-    return render_template("contact.html")
+    form_data = {"nombre": "", "correo": "", "mensaje": ""}
+
+    if request.method == "POST":
+        nombre = request.form.get("nombre", "").strip()
+        correo = request.form.get("correo", "").strip()
+        mensaje = request.form.get("mensaje", "").strip()
+        form_data = {"nombre": nombre, "correo": correo, "mensaje": mensaje}
+
+        if not nombre or not correo or not mensaje:
+            flash("Completa nombre, correo y mensaje para enviar el formulario.", "warning")
+            return render_template("contact.html", form_data=form_data)
+
+        save_contact_message(nombre, correo, mensaje)
+        flash("Mensaje enviado correctamente. Te responderemos pronto.", "success")
+        return redirect(url_for("page_contact"))
+
+    return render_template("contact.html", form_data=form_data)
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -400,6 +439,32 @@ def dashboard_users():
         "dashboard_users.html",
         users=fetch_users(),
         edit_user=edit_item,
+    )
+
+
+@app.errorhandler(404)
+def not_found(error):
+    return (
+        render_template(
+            "error.html",
+            status_code=404,
+            title="Ruta no encontrada",
+            message="La ruta que intentas abrir no existe o fue movida.",
+        ),
+        404,
+    )
+
+
+@app.errorhandler(500)
+def internal_error(error):
+    return (
+        render_template(
+            "error.html",
+            status_code=500,
+            title="Error interno",
+            message="Ocurrió un problema inesperado. Intenta de nuevo en unos minutos.",
+        ),
+        500,
     )
 
 

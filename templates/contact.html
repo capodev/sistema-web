@@ -1,50 +1,111 @@
-{% extends "base.html" %}
-
-{% block content %}
-<section class="rounded-3xl bg-white p-8 shadow-xl shadow-slate-200/60">
-  <div class="space-y-4">
-    <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Contacto</p>
-    <h1 class="text-3xl font-semibold text-slate-900">Hablemos de tu próximo proyecto</h1>
-    <p class="text-slate-600">
-      Escríbenos, agenda una llamada o visita nuestro showroom. Respondemos en menos de un día hábil.
-    </p>
-  </div>
+{% extends "base.html" %} {% block content %}
+<section
+    class="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-cyan-50/40 p-8 shadow-xl shadow-slate-200/60 md:p-10"
+>
+    <div class="pointer-events-none absolute -top-20 -left-20 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 -right-10 h-56 w-56 rounded-full bg-rose-400/10 blur-3xl"></div>
+    <div class="relative space-y-4">
+        <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Contacto</p>
+        <h1 class="text-3xl font-semibold text-slate-900 md:text-4xl">Hablemos de tu próximo proyecto</h1>
+        <p class="max-w-2xl text-slate-600">Escríbenos, agenda una llamada o visita nuestro showroom. Respondemos en menos de un día hábil.</p>
+        <div class="flex flex-wrap gap-3 pt-1">
+            <span class="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-700"
+                >Respuesta rápida</span
+            >
+            <span class="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-700"
+                >Asesoría experta</span
+            >
+            <span
+                class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-700"
+                >Atención nacional</span
+            >
+        </div>
+    </div>
 </section>
 
 <section class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-  <div class="card p-6">
-    <h2 class="text-xl font-semibold text-slate-900">Datos de contacto</h2>
-    <div class="mt-4 space-y-3 text-sm text-slate-600">
-      <div class="flex items-center gap-2">
-        <i class="fas fa-map-marker-alt text-cyan-600"></i>
-        <span>Av. Amazonas N17-34, Quito · Centro tecnológico</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <i class="fas fa-phone text-cyan-600"></i>
-        <span>+593 2 222 3333</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <i class="fas fa-envelope text-cyan-600"></i>
-        <span>soporte@tiendatech.ec</span>
-      </div>
+    <div class="space-y-4">
+        <div class="card p-6">
+            <h2 class="text-xl font-semibold text-slate-900">Datos de contacto</h2>
+            <div class="mt-5 space-y-4 text-sm text-slate-600">
+                <div class="flex items-start gap-3">
+                    <div class="mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-cyan-50 text-cyan-700">
+                        <i data-lucide="map-pin" class="h-4 w-4"></i>
+                    </div>
+                    <span>Av. 12 de Febrero y Pedro Vicente Maldonado · Centro tecnológico</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-cyan-50 text-cyan-700">
+                        <i data-lucide="phone" class="h-4 w-4"></i>
+                    </div>
+                    <span>+593 2 222 3333</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <div class="mt-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-cyan-50 text-cyan-700">
+                        <i data-lucide="mail" class="h-4 w-4"></i>
+                    </div>
+                    <span>soporte@tiendatech.ec</span>
+                </div>
+            </div>
+        </div>
+        <div class="card p-6">
+            <p class="text-xs uppercase tracking-[0.35em] text-slate-500">Horario</p>
+            <div class="mt-4 grid gap-3 text-sm text-slate-600">
+                <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                    <span>Lunes a Viernes</span>
+                    <span class="font-semibold text-slate-800">09:00 - 18:00</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                    <span>Sábado</span>
+                    <span class="font-semibold text-slate-800">10:00 - 14:00</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2">
+                    <span>Domingo</span>
+                    <span class="font-semibold text-rose-600">Cerrado</span>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-  <form class="card p-6 space-y-4">
-    <div>
-      <label class="text-xs uppercase tracking-[0.4em] text-slate-500">Nombre</label>
-      <input class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-cyan-400" placeholder="Tu nombre" />
-    </div>
-    <div>
-      <label class="text-xs uppercase tracking-[0.4em] text-slate-500">Correo</label>
-      <input class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-cyan-400" type="email" placeholder="hola@correo.com" />
-    </div>
-    <div>
-      <label class="text-xs uppercase tracking-[0.4em] text-slate-500">Mensaje</label>
-      <textarea rows="4" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-900 focus:border-cyan-400" placeholder="Cuéntanos sobre tu idea"></textarea>
-    </div>
-    <button class="w-full rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-500 px-4 py-3 text-xs font-semibold uppercase tracking-[0.4em] text-white transition hover:opacity-90">
-      <i class="fas fa-paper-plane mr-2"></i> Enviar mensaje
-    </button>
-  </form>
+    <form class="card p-6 space-y-4" method="post" action="{{ url_for('page_contact') }}">
+        <div>
+            <label class="text-xs uppercase tracking-[0.4em] text-slate-500">Nombre</label>
+            <input
+                class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                name="nombre"
+                placeholder="Tu nombre"
+                value="{{ form_data.nombre }}"
+                required
+            />
+        </div>
+        <div>
+            <label class="text-xs uppercase tracking-[0.4em] text-slate-500">Correo</label>
+            <input
+                class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                type="email"
+                name="correo"
+                placeholder="hola@correo.com"
+                value="{{ form_data.correo }}"
+                required
+            />
+        </div>
+        <div>
+            <label class="text-xs uppercase tracking-[0.4em] text-slate-500">Mensaje</label>
+            <textarea
+                rows="5"
+                class="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-100"
+                name="mensaje"
+                placeholder="Cuéntanos sobre tu idea"
+                required
+            >
+{{ form_data.mensaje }}</textarea
+            >
+        </div>
+        <button
+            type="submit"
+            class="w-full rounded-2xl bg-gradient-to-r from-cyan-600 to-cyan-500 px-4 py-3 text-xs font-semibold uppercase tracking-[0.4em] text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-cyan-500/30"
+        >
+            <i data-lucide="send" class="mr-2 inline h-4 w-4"></i> Enviar mensaje
+        </button>
+    </form>
 </section>
 {% endblock %}

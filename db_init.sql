@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS tienda CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS tienda;
 USE tienda;
 
 CREATE TABLE IF NOT EXISTS clients (
@@ -32,6 +32,14 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(120) NOT NULL,
+  correo VARCHAR(150) NOT NULL,
+  mensaje TEXT NOT NULL,
+  creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
 INSERT INTO products (nombre, descripcion, categoria, precio, stock, imagen_url) VALUES
   ('Desktop Gamer Fury', 'Torre completa con RTX 4070, refrigeración líquida y RGB programable.', 'PCs', 1850.00, 12, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8'),
   ('Notebook Ultraligera Atlas', '14 pulgadas, procesador i7, 16 GB de RAM y SSD NVMe de 1 TB.', 'Portátiles', 1420.00, 8, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8'),
@@ -43,4 +51,6 @@ INSERT INTO clients (nombre, email, telefono, direccion, notas) VALUES
   ('María Ochoa', 'maria@designerhub.ec', '+593997551122', 'Quito, Ecuador', 'Compra frecuente de periféricos y componentes.');
 
 use tienda;
+show tables;
 select * from users;
+select * from contact_messages;

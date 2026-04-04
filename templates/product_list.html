@@ -1,35 +1,47 @@
-{% extends "base.html" %}
-
-{% block content %}
+{% extends "base.html" %} {% block content %}
 <section class="rounded-3xl bg-white p-8 shadow-xl shadow-slate-200/60">
-  <div class="space-y-2">
-    <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Catálogo completo</p>
-    <h1 class="text-3xl font-semibold text-slate-900">Hardware para cada estación de trabajo</h1>
-    <p class="text-slate-600">
-      Explora PCs terminadas, componentes exclusivos y kits cuidadosamente curados. Cada ficha contiene la descripción,
-      precio y stock actualizado.
-    </p>
-  </div>
+    <div class="space-y-2">
+        <p class="text-xs uppercase tracking-[0.4em] text-cyan-600">Catálogo completo</p>
+        <h1 class="text-3xl font-semibold text-slate-900">Hardware para cada estación de trabajo</h1>
+        <p class="text-slate-600">
+            Explora PCs terminadas, componentes exclusivos y kits cuidadosamente curados. Cada ficha contiene la descripción, precio y stock
+            actualizado.
+        </p>
+    </div>
 </section>
 
 <section class="mt-8 grid gap-6 lg:grid-cols-2">
-  {% for producto in products %}
+    {% for producto in products %}
     <article class="card p-6">
-      <div class="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-slate-500">
-        <i class="fas fa-microchip text-cyan-600"></i>
-        <span>{{ producto.categoria }}</span>
-      </div>
-      <h2 class="mt-4 text-2xl font-semibold text-slate-900">{{ producto.nombre }}</h2>
-      <p class="mt-3 text-sm text-slate-600">{{ producto.descripcion }}</p>
-      <div class="mt-6 flex items-center justify-between">
-        <span class="text-lg font-semibold text-emerald-600">${{ "%.2f"|format(producto.precio) }}</span>
-        <span class="text-xs uppercase tracking-[0.4em] text-slate-500">
-          Stock {{ producto.stock }}
-        </span>
-      </div>
+        {% if producto.imagen_url %}
+        <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+            <img
+                src="{{ producto.imagen_url }}"
+                alt="{{ producto.nombre }}"
+                class="h-52 w-full object-cover"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+            />
+        </div>
+        {% else %}
+        <div class="mb-5 flex h-52 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50 text-slate-400">
+            <i class="fas fa-image mr-2"></i>
+            <span class="text-sm">Sin imagen disponible</span>
+        </div>
+        {% endif %}
+        <div class="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-slate-500">
+            <i class="fas fa-microchip text-cyan-600"></i>
+            <span>{{ producto.categoria }}</span>
+        </div>
+        <h2 class="mt-4 text-2xl font-semibold text-slate-900">{{ producto.nombre }}</h2>
+        <p class="mt-3 text-sm text-slate-600">{{ producto.descripcion }}</p>
+        <div class="mt-6 flex items-center justify-between">
+            <span class="text-lg font-semibold text-emerald-600">${{ "%.2f"|format(producto.precio) }}</span>
+            <span class="text-xs uppercase tracking-[0.4em] text-slate-500"> Stock {{ producto.stock }} </span>
+        </div>
     </article>
-  {% else %}
+    {% else %}
     <p class="text-sm text-slate-500">Todavía no hay productos registrados.</p>
-  {% endfor %}
+    {% endfor %}
 </section>
 {% endblock %}

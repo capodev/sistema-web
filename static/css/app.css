@@ -1,0 +1,74 @@
+:root {
+    --c1: #9c2022;
+    --c1-dark: #7b1417;
+    --c1-mid: #c54842;
+    --c1-soft: #e99c96;
+    --c1-muted: #f3c5c3;
+    --surface: #ffffff;
+    --shadow: rgba(15, 23, 42, 0.08);
+}
+
+body {
+    font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+}
+
+.card {
+    border-radius: 1.25rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: var(--surface);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.text-cyan-600 {
+    color: var(--c1) !important;
+}
+
+.hover\:text-cyan-600:hover {
+    color: var(--c1) !important;
+}
+
+.text-cyan-500 {
+    color: var(--c1-dark) !important;
+}
+
+.hover\:text-cyan-500:hover {
+    color: var(--c1-dark) !important;
+}
+
+.text-cyan-400 {
+    color: var(--c1-mid) !important;
+}
+
+.text-cyan-300 {
+    color: var(--c1-soft) !important;
+}
+
+.text-cyan-200 {
+    color: var(--c1-muted) !important;
+}
+
+.border-cyan-600 {
+    border-color: var(--c1) !important;
+}
+
+.border-cyan-500\/60 {
+    border-color: rgba(156, 32, 34, 0.6) !important;
+}
+
+.bg-cyan-50 {
+    background-color: rgba(156, 32, 34, 0.08) !important;
+}
+
+.hover\:bg-cyan-50:hover {
+    background-color: rgba(156, 32, 34, 0.08) !important;
+}
+
+.bg-cyan-500\/20 {
+    background-color: rgba(156, 32, 34, 0.2) !important;
+}
+
+.hover\:bg-cyan-500\/20:hover {
+    background-color: rgba(156, 32, 34, 0.2) !important;
+}
